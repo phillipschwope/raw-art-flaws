@@ -1,0 +1,134 @@
+.row {
+  padding-bottom: var(--section-gap);
+}
+
+.rule {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  margin-bottom: clamp(24px, 4vw, 56px);
+  color: var(--fg-dim);
+}
+
+.state {
+  color: var(--fg-faint);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+.plate {
+  grid-column: 1 / span 7;
+  display: block;
+}
+
+.info {
+  grid-column: 9 / span 4;
+}
+
+/* Each successive entry steps across the page — the sheet is walked, not
+   scrolled through a repeating template. */
+.row:nth-child(2) .plate {
+  grid-column: 4 / span 7;
+}
+
+.row:nth-child(2) .info {
+  grid-column: 1 / span 3;
+  grid-row: 1;
+  text-align: right;
+}
+
+.row:nth-child(3) .plate {
+  grid-column: 2 / span 6;
+}
+
+.row:nth-child(3) .info {
+  grid-column: 9 / span 4;
+  padding-top: clamp(30px, 8vw, 120px);
+}
+
+.ref {
+  font-size: var(--t-heading);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  font-weight: 400;
+}
+
+.type {
+  font-size: var(--t-body);
+  color: var(--fg-dim);
+}
+
+/* Set in the body face at reading size — a stated fact, not an offer. */
+.price {
+  font-size: var(--t-body);
+  color: var(--fg);
+  margin-top: 2px;
+}
+
+.text {
+  margin-top: clamp(14px, 2vw, 22px);
+  font-size: var(--t-small);
+  color: var(--fg-dim);
+  max-width: 32ch;
+}
+
+.row:nth-child(2) .text {
+  margin-left: auto;
+}
+
+.spec {
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+.action {
+  display: inline-block;
+  margin-top: clamp(16px, 2.4vw, 28px);
+  color: var(--fg-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.action:hover {
+  color: var(--fg);
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.6em;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.action:hover .arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+  .plate,
+  .row:nth-child(2) .plate,
+  .row:nth-child(3) .plate {
+    grid-column: 1 / span 12;
+  }
+
+  .info,
+  .row:nth-child(2) .info,
+  .row:nth-child(3) .info {
+    grid-column: 1 / span 12;
+    grid-row: auto;
+    text-align: left;
+    padding-top: clamp(18px, 4vw, 32px);
+  }
+
+  .row:nth-child(2) .text {
+    margin-left: 0;
+  }
+
+  .spec {
+    max-width: 34rem;
+  }
+}

@@ -1,0 +1,145 @@
+.page {
+  /* The site's quiet greys sit around 3:1, which is right for an image-led
+     page and wrong for a legal one. Scoped to this page only: the smallest
+     type goes up to 12px and the two grey steps are darkened until every
+     line clears WCAG AA (4.5:1) with room to spare. The page still reads as
+     reduced — it is simply legible while doing so. */
+  --fg-faint: #55555a;
+  --fg-dim: #4a4a4f;
+  --t-meta: 0.75rem;
+
+  padding-inline: var(--margin);
+  padding-bottom: var(--section-gap-lg);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: clamp(56px, 12vh, 130px);
+}
+
+/* Two narrow columns with the whole right of the page left as air — the
+   imprint is a register entry, not a document. */
+.block:first-child {
+  grid-column: 1 / span 4;
+}
+
+.block:last-child {
+  grid-column: 6 / span 4;
+}
+
+.blockLabel {
+  display: block;
+  color: var(--fg-faint);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  margin-bottom: clamp(28px, 5vw, 52px);
+}
+
+.legalName {
+  /* The registered name, reproduced exactly. Not lowercased. */
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.rows {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5em 1.5em;
+  padding-block: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.label {
+  color: var(--fg-faint);
+  flex: none;
+}
+
+.value {
+  font-size: var(--t-body);
+  text-align: right;
+  color: var(--fg);
+}
+
+/* Open entries stay legible — quieter than a supplied value, never so faint
+   that it reads as broken. */
+.valueOpen {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9em;
+  color: var(--fg-dim);
+  text-align: right;
+}
+
+.note {
+  color: var(--fg-faint);
+}
+
+.noteBlock {
+  margin-top: clamp(22px, 4vw, 36px);
+  max-width: 40ch;
+  line-height: 1.7;
+  color: var(--fg-dim);
+}
+
+.copyright {
+  margin-top: clamp(70px, 16vh, 180px);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--fg-faint);
+  max-width: 52ch;
+}
+
+@media (max-width: 1023px) {
+  .block:first-child {
+    grid-column: 1 / span 6;
+  }
+
+  .block:last-child {
+    grid-column: 7 / span 6;
+  }
+}
+
+@media (max-width: 720px) {
+  .block:first-child,
+  .block:last-child {
+    grid-column: 1 / span 12;
+  }
+
+  .layout {
+    row-gap: clamp(48px, 10vh, 90px);
+  }
+
+  /* On a phone the label/value pair reads better stacked than justified
+     across a narrow measure. */
+  .row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .value,
+  .valueOpen {
+    text-align: left;
+    justify-content: flex-start;
+  }
+}

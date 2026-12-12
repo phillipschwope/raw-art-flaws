@@ -1,0 +1,234 @@
+.page {
+  padding-inline: var(--margin);
+  padding-top: calc(var(--header-h) + clamp(30px, 9vh, 100px));
+  padding-bottom: var(--section-gap);
+}
+
+.rule {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(20px, 4vh, 46px);
+  color: var(--fg-dim);
+}
+
+.back {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.back:hover {
+  color: var(--fg);
+}
+
+.state {
+  color: var(--fg-faint);
+}
+
+.hero {
+  margin-bottom: clamp(40px, 9vh, 110px);
+}
+
+/* --- identity + specification ------------------------------------------ */
+
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-bottom: var(--section-gap);
+}
+
+.identity {
+  grid-column: 1 / span 5;
+}
+
+.ref {
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: 400;
+}
+
+.type {
+  font-size: var(--t-lead);
+  color: var(--fg-dim);
+  letter-spacing: -0.015em;
+}
+
+.detail {
+  grid-column: 7 / span 6;
+  align-self: end;
+}
+
+.text {
+  font-size: var(--t-small);
+  color: var(--fg-dim);
+  max-width: 40ch;
+  margin-bottom: clamp(20px, 3vw, 34px);
+}
+
+.spec {
+  margin-top: 0;
+}
+
+/* --- detail plates ------------------------------------------------------
+   Vertical and image-led. Alternating width and alignment keeps it from
+   becoming a gallery strip. */
+
+.plates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.plate {
+  width: 100%;
+  max-width: 62%;
+}
+
+.plate:nth-child(even) {
+  margin-left: auto;
+  max-width: 46%;
+}
+
+.plate:nth-child(3n) {
+  max-width: 100%;
+  margin-left: 0;
+}
+
+.caption {
+  margin-top: 10px;
+  color: var(--fg-faint);
+}
+
+/* --- availability -------------------------------------------------------- */
+
+.acquire {
+  margin-top: var(--section-gap);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.acquireInner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: baseline;
+  row-gap: 8px;
+}
+
+.acquireLabel {
+  grid-column: 1 / span 2;
+  color: var(--fg-faint);
+}
+
+.acquireState {
+  grid-column: 3 / span 4;
+  font-size: var(--t-heading);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.acquireNote {
+  grid-column: 7 / span 4;
+  color: var(--fg-dim);
+}
+
+.acquireLink {
+  grid-column: 12 / span 1;
+  justify-self: end;
+  color: var(--fg-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.acquireLink:hover {
+  color: var(--fg);
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.5em;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.acquireLink:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* --- next --------------------------------------------------------------- */
+
+.next {
+  margin-top: var(--section-gap);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(20px, 4vw, 40px);
+}
+
+.nextLink {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.nextLabel {
+  color: var(--fg-faint);
+}
+
+.nextRef {
+  font-size: var(--t-heading);
+  letter-spacing: -0.025em;
+  transition: transform 380ms var(--ease-out);
+  display: inline-block;
+}
+
+.nextType {
+  color: var(--fg-dim);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nextLink:hover .nextRef {
+    transform: translateX(clamp(6px, 1vw, 16px));
+  }
+}
+
+.origin {
+  margin-top: clamp(30px, 6vh, 64px);
+  color: var(--fg-faint);
+}
+
+/* --- responsive: the detail page gets more vertical, not more compressed - */
+
+@media (max-width: 900px) {
+  .identity,
+  .detail {
+    grid-column: 1 / span 12;
+  }
+
+  .detail {
+    margin-top: clamp(28px, 6vw, 48px);
+  }
+
+  .plate,
+  .plate:nth-child(even),
+  .plate:nth-child(3n) {
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .plates {
+    gap: clamp(48px, 12vh, 120px);
+  }
+
+  .acquireLabel,
+  .acquireState,
+  .acquireNote,
+  .acquireLink {
+    grid-column: 1 / span 12;
+    justify-self: start;
+  }
+
+  .acquireNote {
+    margin-bottom: 12px;
+  }
+}

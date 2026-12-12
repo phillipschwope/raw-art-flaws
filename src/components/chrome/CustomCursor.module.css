@@ -1,0 +1,68 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms linear;
+  /* mix-blend-mode keeps the mark readable on both paper and black without
+     any of the surrounding sections needing to know it exists. */
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+.cursor[data-visible] {
+  opacity: 1;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #fff;
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+.cursor[data-pressed] .dot {
+  transform: scale(0.6);
+}
+
+.cursor[data-labelled="true"] .dot {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--ls-meta-wide);
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+.cursor[data-labelled="true"] .label {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Touch and coarse pointers never see any of this. */
+@media (pointer: coarse), (hover: none) {
+  .cursor {
+    display: none;
+  }
+}

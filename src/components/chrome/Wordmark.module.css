@@ -1,0 +1,41 @@
+.wordmark {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  color: currentColor;
+  /* No shadow, no gradient, no transform. Only presence. */
+}
+
+/* The registered mark, set as a superior. All values are in em, so it holds
+   the same proportion at every size the wordmark is used — header, footer,
+   statement. inline-block + transform keeps the raise off the line box, so
+   the name itself never moves. */
+.registered {
+  display: inline-block;
+  font-size: 0.52em;
+  line-height: 1;
+  letter-spacing: 0;
+  margin-left: 0.08em;
+  transform: translateY(-0.52em);
+}
+
+/* Inside the site header the wordmark must be metrically identical to the
+   trigger opposite it — same type size, same line box height — so that
+   aligning the two boxes aligns the two words. Both values are inherited
+   from .header in Header.module.css. */
+.header {
+  font-size: var(--header-type, clamp(0.9375rem, 1.35vw, 1.0625rem));
+  line-height: var(--header-slot, 1.5em);
+}
+
+.footer {
+  font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+}
+
+.statement {
+  font-size: clamp(0.8125rem, 1vw, 0.9375rem);
+  color: var(--fg-dim);
+}

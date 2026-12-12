@@ -1,0 +1,111 @@
+.entry {
+  position: relative;
+  min-height: 100svh;
+  padding-inline: var(--margin);
+  padding-top: var(--header-h);
+  padding-bottom: clamp(20px, 4vh, 40px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-content: start;
+}
+
+/* Off-centre by intent: sitting on column 8, it leaves the whole left of the
+   page as air and reads as an edge rather than a hero. Four columns wide
+   because the archive frames are square — a three-column square sat too
+   small in a full-height screen. */
+.plate {
+  grid-column: 8 / span 4;
+  margin-top: clamp(36px, 9vh, 110px);
+  animation: plateIn 1200ms var(--ease-out) 120ms both;
+}
+
+/* The counterweight: half the width, set low and far to the left so the two
+   plates read as a diagonal across the page rather than as a pair of
+   columns. Both sit in grid row 1; only their top margins differ. */
+.counterPlate {
+  /* Three columns rather than two-plus-a-bit: a clean step up in size that
+     still starts on the same column edge, so the position and the diagonal
+     to the large plate are unchanged. */
+  grid-column: 2 / span 3;
+  grid-row: 1;
+  margin-top: clamp(210px, 40vh, 430px);
+  animation: plateIn 1200ms var(--ease-out) 320ms both;
+}
+
+@keyframes plateIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.foot {
+  position: absolute;
+  left: var(--margin);
+  right: var(--margin);
+  bottom: clamp(18px, 3.5vh, 34px);
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  color: var(--fg-dim);
+  animation: footIn 900ms var(--ease-out) 620ms both;
+}
+
+@keyframes footIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .plate {
+    grid-column: 6 / span 7;
+    margin-top: clamp(48px, 11vh, 130px);
+  }
+
+  .counterPlate {
+    grid-column: 1 / span 5;
+    margin-top: clamp(230px, 44vh, 470px);
+  }
+}
+
+@media (max-width: 560px) {
+  .plate {
+    grid-column: 5 / span 8;
+  }
+
+  /* Below 560px the large plate starts at column 5, so the counter has to
+     stay within four columns or grid would push the large plate onto a
+     second row. It gains its extra size from width instead, which does not
+     affect placement. */
+  .counterPlate {
+    grid-column: 1 / span 4;
+    width: calc(100% + var(--gutter) * 3);
+    margin-top: clamp(215px, 42vh, 400px);
+  }
+
+  .foot {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .footRight {
+    color: var(--fg-faint);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate,
+  .counterPlate,
+  .foot {
+    animation: none;
+  }
+}

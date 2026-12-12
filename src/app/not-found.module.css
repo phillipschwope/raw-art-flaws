@@ -1,0 +1,40 @@
+.page {
+  min-height: 78svh;
+  padding-inline: var(--margin);
+  padding-top: calc(var(--header-h) + clamp(60px, 24vh, 280px));
+  padding-bottom: var(--section-gap);
+}
+
+.code {
+  color: var(--fg-faint);
+  margin-bottom: clamp(14px, 2vw, 24px);
+}
+
+.line {
+  font-size: clamp(1.8rem, 6vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  max-width: 16ch;
+}
+
+.link {
+  display: inline-block;
+  margin-top: clamp(30px, 6vh, 70px);
+  color: var(--fg-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--fg);
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.5em;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.link:hover .arrow {
+  transform: translateX(3px);
+}

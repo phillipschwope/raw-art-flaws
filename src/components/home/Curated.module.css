@@ -1,0 +1,4 @@
+.section {
+  padding-inline: var(--margin);
+  padding-block: 0 var(--section-gap);
+}

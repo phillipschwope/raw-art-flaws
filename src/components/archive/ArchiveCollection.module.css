@@ -1,0 +1,269 @@
+.collection {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.tile {
+  display: block;
+  width: 100%;
+  text-align: left;
+  position: relative;
+  padding: 0;
+}
+
+/* Hover data — small, technical, never a caption card. */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 10px;
+  color: var(--fg-dim);
+}
+
+.metaFacts {
+  color: var(--fg-faint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .meta {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
+  }
+
+  .tile:hover .meta,
+  .tile:focus-visible .meta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================================
+   curated — screen 04. One large plate left, two smaller right, held apart
+   by a deliberate amount of nothing.
+   ========================================================================= */
+
+.curated {
+  row-gap: clamp(40px, 8vw, 96px);
+}
+
+.curated .item:nth-child(1) {
+  grid-column: 1 / span 6;
+  grid-row: 1 / span 2;
+}
+
+.curated .item:nth-child(2) {
+  grid-column: 9 / span 3;
+  grid-row: 1;
+  align-self: start;
+}
+
+.curated .item:nth-child(3) {
+  grid-column: 8 / span 4;
+  grid-row: 2;
+  align-self: end;
+  margin-top: clamp(30px, 6vw, 90px);
+}
+
+/* =========================================================================
+   wall — screen 07. Denser, still measured. Ten plates, no matrix.
+   ========================================================================= */
+
+.wall {
+  row-gap: clamp(32px, 5vw, 72px);
+}
+
+.wall .item:nth-child(1) {
+  grid-column: 1 / span 5;
+}
+.wall .item:nth-child(2) {
+  grid-column: 7 / span 3;
+  margin-top: clamp(60px, 12vw, 190px);
+}
+.wall .item:nth-child(3) {
+  grid-column: 11 / span 2;
+  align-self: end;
+}
+.wall .item:nth-child(4) {
+  grid-column: 2 / span 2;
+  margin-top: clamp(20px, 4vw, 70px);
+}
+.wall .item:nth-child(5) {
+  grid-column: 5 / span 4;
+  margin-top: clamp(-10px, 2vw, 30px);
+}
+.wall .item:nth-child(6) {
+  grid-column: 10 / span 3;
+  margin-top: clamp(40px, 9vw, 140px);
+}
+.wall .item:nth-child(7) {
+  grid-column: 1 / span 3;
+  margin-top: clamp(30px, 7vw, 110px);
+}
+.wall .item:nth-child(8) {
+  grid-column: 6 / span 5;
+}
+.wall .item:nth-child(9) {
+  grid-column: 3 / span 2;
+  margin-top: clamp(24px, 5vw, 80px);
+}
+.wall .item:nth-child(10) {
+  grid-column: 8 / span 4;
+  margin-top: clamp(30px, 6vw, 96px);
+}
+
+/* =========================================================================
+   register — /archive. Open-ended: spans come from orientation and position,
+   so the composition stays irregular whether there are 12 entries or 400.
+   ========================================================================= */
+
+.register {
+  grid-auto-flow: row dense;
+  row-gap: clamp(36px, 6vw, 96px);
+}
+
+.register .item {
+  grid-column: span 3;
+}
+
+.register .item[data-orientation="landscape"] {
+  grid-column: span 4;
+}
+
+.register .item:nth-child(7n + 1) {
+  grid-column: span 5;
+}
+
+.register .item:nth-child(11n + 5) {
+  grid-column: span 2;
+}
+
+.register .item:nth-child(3n + 2) {
+  margin-top: clamp(18px, 3.5vw, 64px);
+}
+
+.register .item:nth-child(5n + 4) {
+  margin-top: clamp(34px, 7vw, 120px);
+}
+
+/* =========================================================================
+   responsive — mobile is not the desktop grid pushed together.
+   ========================================================================= */
+
+@media (max-width: 900px) {
+  .curated {
+    row-gap: clamp(34px, 8vw, 60px);
+  }
+
+  .curated .item:nth-child(1) {
+    grid-column: 1 / span 10;
+    grid-row: auto;
+  }
+
+  .curated .item:nth-child(2) {
+    grid-column: 7 / span 6;
+    grid-row: auto;
+  }
+
+  .curated .item:nth-child(3) {
+    grid-column: 1 / span 8;
+    grid-row: auto;
+    margin-top: 0;
+  }
+
+  .wall .item:nth-child(1) {
+    grid-column: 1 / span 9;
+  }
+  .wall .item:nth-child(2) {
+    grid-column: 8 / span 5;
+    margin-top: clamp(24px, 7vw, 60px);
+  }
+  .wall .item:nth-child(3) {
+    grid-column: 2 / span 4;
+  }
+  .wall .item:nth-child(4) {
+    grid-column: 8 / span 4;
+    margin-top: clamp(16px, 5vw, 40px);
+  }
+  .wall .item:nth-child(5) {
+    grid-column: 1 / span 10;
+  }
+  .wall .item:nth-child(6) {
+    grid-column: 6 / span 7;
+    margin-top: clamp(20px, 6vw, 50px);
+  }
+  .wall .item:nth-child(7) {
+    grid-column: 1 / span 5;
+  }
+  .wall .item:nth-child(8) {
+    grid-column: 4 / span 9;
+    margin-top: clamp(20px, 6vw, 50px);
+  }
+  .wall .item:nth-child(9) {
+    grid-column: 1 / span 4;
+  }
+  .wall .item:nth-child(10) {
+    grid-column: 6 / span 7;
+    margin-top: clamp(16px, 5vw, 40px);
+  }
+
+  .register .item,
+  .register .item[data-orientation="landscape"],
+  .register .item:nth-child(7n + 1),
+  .register .item:nth-child(11n + 5) {
+    grid-column: span 6;
+  }
+
+  .register .item:nth-child(7n + 1) {
+    grid-column: span 12;
+  }
+
+  .register .item:nth-child(3n + 2) {
+    margin-top: clamp(14px, 4vw, 40px);
+  }
+
+  .register .item:nth-child(5n + 4) {
+    margin-top: 0;
+  }
+
+  /* Touch has no hover — the data is simply always there. */
+  .meta {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .curated .item:nth-child(1) {
+    grid-column: 1 / span 12;
+  }
+
+  .curated .item:nth-child(2) {
+    grid-column: 6 / span 7;
+  }
+
+  .curated .item:nth-child(3) {
+    grid-column: 1 / span 9;
+  }
+
+  .wall .item:nth-child(1),
+  .wall .item:nth-child(5),
+  .wall .item:nth-child(8) {
+    grid-column: 1 / span 12;
+  }
+
+  .wall .item:nth-child(2),
+  .wall .item:nth-child(6),
+  .wall .item:nth-child(10) {
+    grid-column: 5 / span 8;
+  }
+
+  .wall .item:nth-child(3),
+  .wall .item:nth-child(4),
+  .wall .item:nth-child(7),
+  .wall .item:nth-child(9) {
+    grid-column: 1 / span 6;
+  }
+}

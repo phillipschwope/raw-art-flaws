@@ -1,0 +1,35 @@
+.section {
+  padding-inline: var(--margin);
+  padding-block: 0 var(--section-gap);
+}
+
+.line {
+  max-width: 22ch;
+  margin-left: auto;
+  margin-right: clamp(0px, 6vw, 120px);
+}
+
+.place {
+  margin-top: clamp(22px, 4vw, 48px);
+  margin-left: auto;
+  margin-right: clamp(0px, 6vw, 120px);
+  max-width: 22ch;
+  color: var(--fg-dim);
+}
+
+.place a {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.place a:hover {
+  color: var(--fg);
+}
+
+@media (max-width: 900px) {
+  .line,
+  .place {
+    max-width: 26ch;
+    margin-right: 0;
+    margin-left: 0;
+  }
+}

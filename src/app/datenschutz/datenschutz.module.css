@@ -1,0 +1,143 @@
+.page {
+  /* Same legibility floor as the imprint: the site's quiet greys sit around
+     3:1, which is right for an image-led page and wrong for one that has to
+     be read. Scoped here only — the rest of the site is untouched. */
+  --fg-faint: #55555a;
+  --fg-dim: #4a4a4f;
+  --t-meta: 0.75rem;
+
+  padding-inline: var(--margin);
+  padding-bottom: var(--section-gap-lg);
+}
+
+.intro {
+  max-width: 44ch;
+  margin-bottom: clamp(56px, 12vh, 130px);
+}
+
+/* --- controller ---------------------------------------------------------- */
+
+.controller {
+  margin-bottom: clamp(48px, 10vh, 110px);
+}
+
+.blockLabel {
+  display: block;
+  color: var(--fg-faint);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(20px, 3vw, 32px);
+  max-width: 62ch;
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+  font-size: var(--t-body);
+  line-height: 1.55;
+}
+
+.controllerName {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.email {
+  margin-top: 0.6em;
+  color: var(--fg);
+  border-bottom: 1px solid var(--line);
+  align-self: flex-start;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.email:hover {
+  border-bottom-color: var(--fg);
+}
+
+/* --- numbered sections ---------------------------------------------------
+   A register, not a legal template: the number and the heading sit in a
+   narrow mono column, the prose in a column held to a readable measure, and
+   the whole right of the page stays air. */
+
+.sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-block: clamp(28px, 5vh, 52px);
+  border-top: 1px solid var(--line);
+}
+
+.sections .section:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.marker {
+  grid-column: 1 / span 3;
+  display: flex;
+  gap: 1.2em;
+  align-items: baseline;
+}
+
+.number {
+  color: var(--fg-faint);
+  flex: none;
+}
+
+.title {
+  color: var(--fg);
+}
+
+.body {
+  grid-column: 5 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+  /* Held to a comfortable reading measure; the paragraphs are the one place
+     on this site where a long line would actually be read. */
+  max-width: 64ch;
+  font-size: var(--t-small);
+  line-height: 1.72;
+  color: var(--fg-dim);
+}
+
+.body p {
+  text-wrap: pretty;
+}
+
+@media (max-width: 1023px) {
+  .marker {
+    grid-column: 1 / span 4;
+  }
+
+  .body {
+    grid-column: 6 / span 7;
+  }
+}
+
+@media (max-width: 720px) {
+  .intro {
+    max-width: 34ch;
+  }
+
+  /* Stacked on a phone: the number line reads as a heading above its text
+     rather than as a cramped side column. */
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+  }
+
+  .marker,
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  .body {
+    max-width: none;
+  }
+}

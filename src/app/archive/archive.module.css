@@ -1,0 +1,4 @@
+.page {
+  padding-inline: var(--margin);
+  padding-bottom: var(--section-gap);
+}

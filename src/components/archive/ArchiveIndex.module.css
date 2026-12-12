@@ -1,0 +1,136 @@
+.section {
+  padding-inline: var(--margin);
+  padding-block: var(--section-gap);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 2vw, 26px);
+  margin-bottom: clamp(28px, 5vw, 64px);
+}
+
+.heading {
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: 400;
+}
+
+.range {
+  color: var(--fg-faint);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.rows {
+  grid-column: 1 / span 8;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  border-bottom: 1px solid var(--line);
+}
+
+.rowButton {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1fr) 4rem;
+  align-items: baseline;
+  gap: clamp(8px, 1.6vw, 24px);
+  width: 100%;
+  padding-block: clamp(9px, 1.3vw, 15px);
+  text-align: left;
+  color: var(--fg);
+  transition:
+    padding-left var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+/* Scoped past the global .rafMeta helper, which also sets a colour and is
+   loaded after the component modules. */
+.rowButton .cellIndex {
+  color: var(--fg-faint);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.cellName {
+  font-size: var(--t-body);
+  letter-spacing: -0.01em;
+}
+
+.cellNote {
+  color: var(--fg-dim);
+}
+
+.cellYear {
+  color: var(--fg-dim);
+  text-align: right;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* The whole list recedes, the pointed-at line stays. */
+  .rows:hover .rowButton {
+    color: var(--fg-faint);
+  }
+
+  .rows:hover .rowButton:hover {
+    color: var(--fg);
+    padding-left: clamp(6px, 0.9vw, 14px);
+  }
+
+  .rowButton:hover .cellIndex {
+    color: var(--fg);
+  }
+}
+
+.rowButton:focus-visible {
+  outline-offset: -2px;
+}
+
+/* --- preview -------------------------------------------------------------
+   One plate, one position. It never follows the pointer. */
+
+.previewColumn {
+  grid-column: 10 / span 3;
+  position: relative;
+  pointer-events: none;
+}
+
+.preview {
+  position: sticky;
+  top: 24vh;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 380ms var(--ease-out),
+    transform 380ms var(--ease-out);
+}
+
+.preview[data-active="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1023px) {
+  .previewColumn {
+    display: none;
+  }
+
+  .rows {
+    grid-column: 1 / span 12;
+  }
+}
+
+@media (max-width: 640px) {
+  .rowButton {
+    grid-template-columns: 3.4rem minmax(0, 1fr) 3.2rem;
+  }
+
+  .cellNote {
+    display: none;
+  }
+}

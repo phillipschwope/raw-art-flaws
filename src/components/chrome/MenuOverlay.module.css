@@ -1,0 +1,196 @@
+/* --- brushed metal -------------------------------------------------------
+   Three layers, no shine: one broad low-contrast sweep so the panel is not
+   flat paint, a fine anisotropic grain running vertically like a brushed
+   sheet, and the site's grain tile for tooth. Total lightness spread is
+   about 8%, which is enough to read as metal and far short of a gradient.
+   No mirror, no highlight sweep, no bevel. */
+
+.overlay {
+  --silver: #c3c7c9;
+  --silver-ink: 17, 17, 19;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--margin);
+  padding-top: calc(var(--header-h) + clamp(24px, 8vh, 90px));
+  padding-bottom: clamp(24px, 6vh, 64px);
+
+  background-color: var(--silver);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      rgba(0, 0, 0, 0.028) 1px 3px
+    ),
+    linear-gradient(104deg, #cdd0d2 0%, #c0c4c6 34%, #c8cbcd 58%, #babec1 100%);
+  color: var(--raf-ink);
+
+  /* Closed state: fully out of the way, and out of the a11y tree. */
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path var(--dur) var(--ease-inout),
+    opacity 1ms linear var(--dur),
+    visibility 1ms linear var(--dur);
+}
+
+.overlay[data-open] {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path var(--dur) var(--ease-inout),
+    opacity 1ms linear,
+    visibility 1ms linear;
+}
+
+/* Rolled-metal tooth. The same 180px tile the material placeholders use, so
+   the menu belongs to the same surface family as the rest of the site. */
+.overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.nav {
+  position: relative;
+  margin-top: auto;
+}
+
+.primary {
+  display: flex;
+  flex-direction: column;
+}
+
+.primaryItem {
+  border-top: 1px solid rgba(var(--silver-ink), 0.2);
+}
+
+.primaryItem:last-child {
+  border-bottom: 1px solid rgba(var(--silver-ink), 0.2);
+}
+
+.primaryLink,
+.secondaryLink {
+  display: block;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms var(--ease-out),
+    transform 520ms var(--ease-out),
+    color 260ms var(--ease-out);
+  transition-delay: calc(var(--i) * 45ms + 90ms);
+}
+
+.overlay[data-open] .primaryLink,
+.overlay[data-open] .secondaryLink {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.primaryLink {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 2.5vw, 40px);
+  padding-block: clamp(6px, 1.3vh, 16px);
+}
+
+/* Alphas below are set so every line clears WCAG AA on the silver panel:
+   ~5.5:1 for the 11px mono, ~3:1 for the large nav labels in their dimmed
+   state (AA large-text), full ink at rest.
+   These are written as `.overlay .x` rather than `.x` on purpose: the global
+   `.rafMeta` helper also sets a colour, and it is loaded after the modules,
+   so a bare module class of equal specificity would lose to it. */
+.overlay .number {
+  color: rgba(var(--silver-ink), 0.7);
+  flex: none;
+  width: 2.4em;
+}
+
+.label {
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: 400;
+}
+
+/* Hovering one entry recedes the others. */
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover .primaryLink {
+    color: rgba(var(--silver-ink), 0.5);
+  }
+
+  .primary:hover .primaryLink:hover {
+    color: var(--raf-ink);
+  }
+}
+
+.primaryLink[aria-current="page"] .number {
+  color: var(--raf-ink);
+}
+
+.secondary {
+  display: flex;
+  gap: clamp(16px, 3vw, 36px);
+  margin-top: clamp(20px, 4vh, 44px);
+}
+
+.secondaryLink {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--ls-meta-wide);
+  color: rgba(var(--silver-ink), 0.75);
+}
+
+.secondaryLink:hover {
+  color: var(--raf-ink);
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.5em;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.secondaryLink:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+.overlay .foot {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: clamp(40px, 9vh, 96px);
+  color: rgba(var(--silver-ink), 0.7);
+  opacity: 0;
+  transition: opacity 520ms var(--ease-out);
+  transition-delay: calc(var(--i) * 45ms + 90ms);
+}
+
+.overlay[data-open] .foot {
+  opacity: 1;
+}
+
+@media (min-width: 900px) {
+  .primaryLink {
+    padding-block: clamp(8px, 1.6vh, 20px);
+  }
+
+  .label {
+    transition: transform 420ms var(--ease-out);
+  }
+
+  .primaryLink:hover .label {
+    transform: translateX(clamp(6px, 1vw, 18px));
+  }
+}

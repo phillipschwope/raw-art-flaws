@@ -1,0 +1,38 @@
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 2vw, 28px);
+  padding-top: calc(var(--header-h) + clamp(48px, 16vh, 190px));
+  padding-bottom: clamp(40px, 10vh, 120px);
+}
+
+.title {
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: 400;
+  animation: headIn 900ms var(--ease-out) both;
+}
+
+.meta {
+  color: var(--fg-faint);
+  animation: headIn 900ms var(--ease-out) 140ms both;
+}
+
+@keyframes headIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .meta {
+    animation: none;
+  }
+}

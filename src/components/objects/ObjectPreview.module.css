@@ -1,0 +1,71 @@
+.object {
+  width: 100%;
+}
+
+.link {
+  display: block;
+}
+
+.body {
+  margin-top: clamp(12px, 1.6vw, 20px);
+}
+
+.ref {
+  font-size: var(--t-heading);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+.minor .ref {
+  font-size: var(--t-body);
+  letter-spacing: -0.01em;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 8px;
+  color: var(--fg-dim);
+}
+
+.type {
+  color: var(--fg);
+}
+
+/* A price, not a price tag: same size and weight as every other data line. */
+.price {
+  color: var(--fg);
+}
+
+.status {
+  color: var(--fg-faint);
+}
+
+.action {
+  display: inline-block;
+  margin-top: clamp(14px, 2vw, 26px);
+  color: var(--fg-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.minor .action {
+  display: none;
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.6em;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .action {
+    color: var(--fg);
+  }
+
+  .link:hover .arrow {
+    transform: translateX(4px);
+  }
+}

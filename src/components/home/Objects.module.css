@@ -1,0 +1,64 @@
+.section {
+  padding-inline: var(--margin);
+  padding-block: var(--section-gap);
+}
+
+.heading {
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: 400;
+  margin-bottom: clamp(30px, 6vw, 84px);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+.lead {
+  grid-column: 1 / span 7;
+}
+
+.minors {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 5vw, 70px);
+  padding-top: clamp(50px, 11vw, 170px);
+}
+
+/* The second minor steps in — the column is not a stack of equal cards. */
+.minor:nth-child(2) {
+  padding-left: clamp(16px, 3.5vw, 56px);
+}
+
+@media (max-width: 900px) {
+  .lead {
+    grid-column: 1 / span 11;
+  }
+
+  .minors {
+    grid-column: 1 / span 12;
+    flex-direction: row;
+    gap: var(--gutter);
+    padding-top: clamp(36px, 8vw, 70px);
+  }
+
+  .minor {
+    flex: 1 1 0;
+  }
+
+  .minor:nth-child(2) {
+    padding-left: 0;
+    padding-top: clamp(20px, 6vw, 48px);
+  }
+}
+
+@media (max-width: 560px) {
+  .lead {
+    grid-column: 1 / span 12;
+  }
+}

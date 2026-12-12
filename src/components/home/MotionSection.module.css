@@ -1,0 +1,89 @@
+.section {
+  position: relative;
+  /* Still a full-bleed field, just no longer a whole screen of scroll while
+     it holds a placeholder rather than a film. */
+  min-height: 74svh;
+  overflow: hidden;
+  background: var(--raf-void);
+  color: #ededee;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Placeholder field. Slow enough that it reads as a held frame rather than
+   an animation, and stopped entirely under reduced motion. */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 62% 38%, rgba(150, 155, 165, 0.22), transparent 58%),
+    linear-gradient(168deg, #17171a, #0a0a0b 62%);
+}
+
+.placeholder::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.24;
+  mix-blend-mode: overlay;
+  animation: drift 26s linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-180px, -180px, 0);
+  }
+}
+
+.meta {
+  position: absolute;
+  top: calc(var(--header-h) + clamp(16px, 4vh, 44px));
+  right: var(--margin);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  color: rgba(237, 237, 238, 0.5);
+}
+
+.controls {
+  position: absolute;
+  left: var(--margin);
+  right: var(--margin);
+  bottom: clamp(20px, 4vh, 40px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.caption {
+  color: rgba(237, 237, 238, 0.5);
+}
+
+.sound {
+  color: rgba(237, 237, 238, 0.55);
+  transition: color var(--dur-fast) var(--ease-out);
+  padding: 6px 0;
+}
+
+.sound:hover,
+.sound[aria-pressed="true"] {
+  color: #ededee;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholder::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,14 @@
+.page {
+  padding-inline: var(--margin);
+  padding-bottom: var(--section-gap);
+}
+
+.note {
+  color: var(--fg-faint);
+  max-width: 34ch;
+  margin-bottom: clamp(48px, 12vh, 140px);
+}
+
+.list {
+  display: block;
+}

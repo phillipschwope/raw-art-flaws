@@ -1,0 +1,95 @@
+.page {
+  padding-inline: var(--margin);
+  padding-top: calc(var(--header-h) + clamp(60px, 22vh, 260px));
+  padding-bottom: var(--section-gap);
+}
+
+.line {
+  font-size: clamp(1.9rem, 5.4vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  max-width: 20ch;
+}
+
+/* Word spacing comes from the real space between the masks, not from a
+   margin — see the note in page.tsx. */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.word {
+  display: inline-block;
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  margin-top: clamp(80px, 22vh, 260px);
+  align-items: start;
+}
+
+.notes {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.note {
+  font-size: var(--t-small);
+  color: var(--fg-dim);
+  max-width: 40ch;
+}
+
+.register {
+  grid-column: 10 / span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.place {
+  margin-top: 10px;
+  color: var(--fg-dim);
+}
+
+.since {
+  color: var(--fg-faint);
+}
+
+.link {
+  margin-top: clamp(18px, 3vw, 30px);
+  color: var(--fg-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--fg);
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.5em;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.link:hover .arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+  .notes {
+    grid-column: 1 / span 12;
+  }
+
+  .register {
+    grid-column: 1 / span 12;
+    margin-top: clamp(40px, 10vh, 80px);
+  }
+}

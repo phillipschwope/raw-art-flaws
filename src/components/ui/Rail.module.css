@@ -1,0 +1,36 @@
+.rail {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 2vw, 28px);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  margin-bottom: clamp(28px, 5vw, 72px);
+}
+
+.label {
+  color: var(--fg);
+}
+
+.meta {
+  color: var(--fg-faint);
+}
+
+.link {
+  margin-left: auto;
+  color: var(--fg-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--fg);
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.6em;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.link:hover .arrow {
+  transform: translateX(3px);
+}

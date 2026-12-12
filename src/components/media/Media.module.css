@@ -1,0 +1,161 @@
+.media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--matte);
+}
+
+.isFill {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.image,
+.surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.045);
+  /* Both properties are listed here and in the reveal rule in globals.css,
+     so whichever of the two wins the cascade, the clip and the scale still
+     ease together. */
+  transition:
+    transform var(--dur-reveal) var(--ease-out),
+    clip-path var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.frame[data-revealed="true"] .image,
+.frame[data-revealed="true"] .surface,
+.frame:not([data-reveal]) .image,
+.frame:not([data-reveal]) .surface {
+  transform: scale(1);
+}
+
+/* Edge trim, for a file that carries a hairline border.
+
+   Uses the standalone `scale` property, not `transform`: next/image writes
+   width/height/inset as inline styles that no stylesheet rule can beat, and
+   `transform` is already spoken for by the reveal. `scale` composes with
+   `transform` instead of replacing it, so the reveal still runs.
+   --media-crop is a bare number of percent per edge; scaling by 2% grows the
+   picture 1% past each edge, hence the divide by 50. */
+.frame[data-crop] .image {
+  scale: calc(1 + var(--media-crop) / 50);
+}
+
+/* --- procedural material surface ---------------------------------------
+   Two cold tones, one composition, one grain layer. No files involved. */
+
+.surface {
+  background-image: linear-gradient(var(--ph-angle), var(--ph-a), var(--ph-b));
+}
+
+/* composition */
+.surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+.surface[data-variant="0"]::before {
+  background: linear-gradient(
+    to bottom,
+    transparent calc(var(--ph-y) - 9%),
+    rgba(255, 255, 255, 0.55) var(--ph-y),
+    transparent calc(var(--ph-y) + 11%)
+  );
+  transform: rotate(var(--ph-rotate));
+  transform-origin: center;
+}
+
+.surface[data-variant="1"]::before {
+  background: linear-gradient(
+    to right,
+    transparent calc(var(--ph-x) - 7%),
+    rgba(0, 0, 0, 0.5) var(--ph-x),
+    transparent calc(var(--ph-x) + 9%)
+  );
+}
+
+.surface[data-variant="2"]::before {
+  background: rgba(0, 0, 0, 0.34);
+  inset: auto;
+  top: var(--ph-y);
+  left: var(--ph-x);
+  width: var(--ph-size);
+  height: calc(var(--ph-size) * 0.7);
+  transform: rotate(var(--ph-rotate));
+}
+
+.surface[data-variant="3"]::before {
+  background: radial-gradient(
+    circle at var(--ph-x) var(--ph-y),
+    rgba(255, 255, 255, 0.72),
+    transparent 62%
+  );
+  opacity: 0.6;
+}
+
+.surface[data-variant="4"]::before {
+  background: rgba(0, 0, 0, 0.4);
+  clip-path: polygon(0 var(--ph-y), 100% calc(var(--ph-y) - 22%), 100% 100%, 0 100%);
+}
+
+.surface[data-variant="5"]::before {
+  background: radial-gradient(
+    ellipse at calc(100% - var(--ph-x)) calc(100% - var(--ph-y)),
+    rgba(0, 0, 0, 0.42),
+    transparent 58%
+  );
+  opacity: 0.7;
+}
+
+/* grain — one shared 180px tile, decoded once, tiled everywhere */
+.surface::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--ph-grain, 0.2);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* --- hover ---------------------------------------------------------------
+   Only on precise pointers, and only where the parent asked for it. */
+
+@media (hover: hover) and (pointer: fine) {
+  .media[data-hover-scale] .image,
+  .media[data-hover-scale] .surface {
+    transition:
+      transform 900ms var(--ease-out),
+      filter 900ms var(--ease-out);
+  }
+
+  .media[data-hover-scale]:hover .image,
+  .media[data-hover-scale]:hover .surface,
+  a:hover > .media[data-hover-scale] .image,
+  a:hover > .media[data-hover-scale] .surface {
+    transform: scale(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .surface {
+    transform: none !important;
+  }
+}

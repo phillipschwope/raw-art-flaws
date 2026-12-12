@@ -1,0 +1,156 @@
+/* Shared type metrics for both header items. The wordmark reads these too
+   (Wordmark.module.css, .header variant) so the two sides of the header are
+   guaranteed to be the same box with the same line box inside it. */
+.header {
+  --header-type: clamp(0.9375rem, 1.35vw, 1.0625rem);
+  /* One label slot. Taller than 1em so ascenders and descenders have room
+     inside the mask, and it is also the distance the label track travels. */
+  --header-slot: 1.5em;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  display: flex;
+  /* Not `baseline`: the trigger contains a masked (overflow: hidden) box,
+     which exposes its bottom margin edge as its baseline rather than its
+     text baseline. Both items are instead built as identical boxes with
+     identical line boxes, so aligning their tops aligns their type exactly. */
+  align-items: flex-start;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding-inline: var(--margin);
+  padding-top: clamp(14px, 2.1vh, 26px);
+  color: var(--raf-ink);
+  pointer-events: none;
+  transition: color var(--dur) var(--ease-inout);
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+/* Inverted while a dark section sits under the header baseline. */
+.header[data-invert="true"] {
+  color: var(--raf-paper);
+}
+
+.trigger {
+  position: relative;
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--header-type);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  padding: 0;
+  /* No clipping here. The mask is .window, one level down. */
+}
+
+/* The mask. Fixed height, never transformed. */
+.window {
+  display: block;
+  height: var(--header-slot);
+  overflow: hidden;
+}
+
+/* The track. Transformed, never clipping. Keeping these two jobs on two
+   elements is the whole fix: a box cannot both clip its overflow and slide
+   that overflow past its own clip rect. */
+.track {
+  display: block;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.track[data-open] {
+  transform: translateY(calc(var(--header-slot) * -1));
+}
+
+.label {
+  display: block;
+  height: var(--header-slot);
+  line-height: var(--header-slot);
+  white-space: nowrap;
+}
+
+/* The close control: three rules, nothing else. No box, no circle, no fill.
+   Set flush right so it sits on the same edge as the word it replaces, and
+   1px tall to match the hairlines used elsewhere on the site. */
+.rules {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+  height: var(--header-slot);
+}
+
+.rules i {
+  display: block;
+  width: 1.35em;
+  height: 1px;
+  background: currentColor;
+}
+
+/* A hit area larger than the marks themselves. It is a pseudo-element, so it
+   enlarges what can be clicked and tapped without moving or resizing
+   anything that is visible. */
+.trigger::before {
+  content: "";
+  position: absolute;
+  inset: -13px -12px;
+}
+
+/* A hairline that draws itself under the label on hover. Absolutely
+   positioned so it can never add height to the trigger or shift the label. */
+.trigger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* No underline beneath the three rules — it would read as a fourth. */
+.trigger[data-open]::after {
+  display: none;
+}
+
+.trigger:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.trigger:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .header {
+    align-items: center;
+    padding-top: 0;
+  }
+}
+
+/* Below ~340px the two items would otherwise close in on each other. */
+@media (max-width: 359px) {
+  .header {
+    --header-type: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
+}

@@ -1,0 +1,122 @@
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-viewer);
+  display: grid;
+  place-items: center;
+  padding: clamp(48px, 9vh, 96px) var(--margin);
+  background: var(--raf-void);
+  color: #ededee;
+  animation: viewerIn 320ms var(--ease-out) both;
+}
+
+@keyframes viewerIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(10px, 1.6vh, 18px);
+  max-width: min(1180px, 100%);
+  pointer-events: none;
+}
+
+/* Width is driven by whichever constraint binds first — viewport width, the
+   1180px ceiling, or the height budget converted through the aspect ratio.
+   The picture is therefore always shown whole, never cropped to fit. */
+.frame {
+  width: min(78vw, 1180px, calc(74vh * var(--ratio, 1)));
+  display: flex;
+  animation: frameIn 520ms var(--ease-out) both;
+}
+
+.frame > * {
+  width: 100%;
+}
+
+@keyframes frameIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2vw, 28px);
+  color: rgba(237, 237, 238, 0.5);
+  width: 100%;
+}
+
+.note {
+  color: rgba(237, 237, 238, 0.32);
+}
+
+.count {
+  margin-left: auto;
+  color: rgba(237, 237, 238, 0.32);
+}
+
+.controls {
+  position: absolute;
+  left: var(--margin);
+  bottom: clamp(18px, 4vh, 34px);
+  display: flex;
+  gap: clamp(14px, 2vw, 26px);
+  z-index: 2;
+}
+
+.step,
+.close {
+  color: rgba(237, 237, 238, 0.55);
+  transition: color var(--dur-fast) var(--ease-out);
+  padding: 6px 0;
+}
+
+.step:hover,
+.close:hover {
+  color: #ededee;
+}
+
+.close {
+  position: absolute;
+  right: var(--margin);
+  bottom: clamp(18px, 4vh, 34px);
+  z-index: 2;
+}
+
+@media (max-width: 720px) {
+  .viewer {
+    padding: clamp(56px, 10vh, 90px) var(--margin);
+    align-content: center;
+  }
+
+  .frame {
+    width: min(100%, calc(62vh * var(--ratio, 1)));
+  }
+
+  .count {
+    margin-left: 0;
+    width: 100%;
+  }
+}

@@ -1,0 +1,49 @@
+.statement {
+  padding-inline: var(--margin);
+  padding-block: var(--section-gap-lg);
+}
+
+/* The container the words are measured against: 100cqw is exactly the
+   measure, margins already removed. */
+.lines {
+  container-type: inline-size;
+}
+
+/* Vertical mask for the line reveal. The negative inline margins push the
+   clipping edges 20vw outside the measure, so a line that overshoots on the
+   right is still uncovered from below rather than cut off at the margin.
+   The document itself never scrolls sideways (body has overflow-x: hidden). */
+.mask {
+  display: block;
+  overflow: hidden;
+  margin: 0 -20vw -0.08em;
+  padding: 0 20vw 0.08em;
+}
+
+.mask[data-align="right"] {
+  text-align: right;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+  /* The ceiling only exists to stop a one-syllable statement from becoming
+     absurd on an ultrawide display; up to ~2100px the measure still wins. */
+  font-size: clamp(2rem, calc(100cqw * var(--fill, 1) / var(--units, 4)), 30rem);
+  line-height: var(--lh-statement);
+  letter-spacing: var(--ls-statement);
+  font-weight: 400;
+}
+
+.sign {
+  display: block;
+  margin-top: clamp(28px, 6vh, 72px);
+}
+
+@media (max-width: 720px) {
+  /* Short lines pulled back in: at phone widths a 0.72 measure line looks
+     stranded rather than composed. */
+  .mask[data-align="right"] {
+    --fill: 0.86;
+  }
+}
