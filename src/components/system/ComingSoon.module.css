@@ -1,0 +1,43 @@
+/* Deliberately minimal: no grid, no image, no motion. Paper, the mark,
+   one line underneath. See src/lib/comingSoon.ts for how this is wired up. */
+
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(14px, 2.4vh, 24px);
+  padding: var(--margin);
+}
+
+.mark {
+  font-family: var(--font-sans);
+  font-size: var(--t-display);
+  /* Tighter than 1: pulls the line box in so the mark reads compact rather
+     than tall, without touching the glyphs themselves. */
+  line-height: 0.92;
+  /* Looser than the wordmark's own -0.02em: tight tracking was part of why
+     the mark read narrow/elongated at this size. */
+  letter-spacing: -0.008em;
+  /* A real semi-bold instance (loaded in layout.tsx) rather than 500 —
+     noticeably more substantial without going into display-bold territory. */
+  font-weight: 600;
+}
+
+/* Set apart from the real wordmark on purpose: this ® sits much higher and
+   closer in, reading as part of the mark itself rather than a trailing
+   symbol — set in em so both the size and the lift scale with .mark. */
+.registered {
+  display: inline-block;
+  vertical-align: baseline;
+  font-size: 0.4em;
+  letter-spacing: 0;
+  margin-left: 0.04em;
+  transform: translateY(-1.15em);
+}
+
+.note {
+  color: var(--fg-dim);
+}
